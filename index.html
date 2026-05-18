@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>IT Help Desk</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell" id="app">
+    <!-- Header -->
+    <header class="header" id="header">
+      <div class="header__left">
+        <div class="header__logo">IT</div>
+        <h1 class="header__title" id="headerTitle">IT Help Desk</h1>
+      </div>
+      <button type="button" class="header__btn" id="headerAction" aria-label="Действие">
+        <svg id="headerIconBell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <svg id="headerIconClose" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+        <svg id="headerIconFilter" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+        </svg>
+      </button>
+    </header>
+
+    <main class="main">
+      <!-- User: Home -->
+      <section class="view view--active" id="view-home" data-view="home">
+        <div class="home-content">
+          <div class="action-cards">
+            <button type="button" class="action-card action-card--primary" data-nav="create">
+              <span class="action-card__icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/>
+                </svg>
+              </span>
+              Создать заявку
+            </button>
+            <button type="button" class="action-card action-card--secondary" data-nav="status">
+              <span class="action-card__icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                </svg>
+              </span>
+              Статус заявки
+            </button>
+          </div>
+
+          <h2 class="section-title">Частые проблемы</h2>
+          <div class="problems-list" id="commonProblems"></div>
+
+          <h2 class="section-title">
+            Мои последние заявки
+            <a href="#" data-nav="my-tickets">Все</a>
+          </h2>
+          <div id="recentTickets"></div>
+        </div>
+      </section>
+
+      <!-- User: Create ticket -->
+      <section class="view" id="view-create" data-view="create">
+        <div class="form-view">
+          <form class="form-card" id="createForm">
+            <div class="form-group">
+              <label class="form-label" for="fullName">ФИО</label>
+              <input class="form-input" type="text" id="fullName" name="fullName" placeholder="Иванов Иван Иванович" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="room">Кабинет / Аудитория</label>
+              <input class="form-input" type="text" id="room" name="room" placeholder="Например: 304" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="category">Категория проблемы</label>
+              <select class="form-select" id="category" name="category" required>
+                <option value="">Выберите категорию</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="description">Описание проблемы</label>
+              <textarea class="form-textarea" id="description" name="description" placeholder="Подробно опишите, что случилось..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Приоритет</label>
+              <div class="priority-group" id="priorityGroup">
+                <button type="button" class="priority-btn" data-priority="low">Низкий</button>
+                <button type="button" class="priority-btn priority-btn--active" data-priority="medium">Средний</button>
+                <button type="button" class="priority-btn" data-priority="high">Высокий</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="photo-upload" id="photoLabel">
+                <input type="file" id="photo" accept="image/*">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                  <circle cx="12" cy="13" r="4"/>
+                </svg>
+                <div>Прикрепить фото (опционально)</div>
+                <img class="photo-preview hidden" id="photoPreview" alt="">
+              </label>
+            </div>
+            <button type="submit" class="btn btn--primary btn--block btn--lg">Отправить заявку</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- User: Status check -->
+      <section class="view" id="view-status" data-view="status">
+        <div class="status-content">
+          <p class="form-label" style="margin-bottom:12px">Введите номер заявки для проверки статуса</p>
+          <div class="search-box">
+            <input class="form-input" type="text" id="statusSearch" placeholder="#1024 или 1024">
+            <button type="button" class="btn btn--primary" id="statusSearchBtn">Найти</button>
+          </div>
+          <div id="statusResult"></div>
+        </div>
+      </section>
+
+      <!-- User: My tickets -->
+      <section class="view" id="view-my-tickets" data-view="my-tickets">
+        <div class="home-content" id="myTicketsList"></div>
+      </section>
+
+      <!-- IT Panel -->
+      <section class="view" id="view-panel" data-view="panel">
+        <div class="filter-tabs" id="filterTabs"></div>
+        <div class="panel-list" id="panelTickets"></div>
+      </section>
+
+      <!-- Profile -->
+      <section class="view" id="view-profile" data-view="profile">
+        <div class="profile-content">
+          <div class="profile-card">
+            <div class="avatar" id="profileAvatar">ИИ</div>
+            <p class="profile-name" id="profileName">Иванов Иван</p>
+            <p class="profile-role" id="profileRoleText">Пользователь</p>
+            <div class="role-switch">
+              <button type="button" class="btn btn--outline" id="roleUser">Пользователь</button>
+              <button type="button" class="btn btn--outline" id="roleIt">IT-специалист</button>
+            </div>
+          </div>
+          <div class="menu-list">
+            <button type="button" class="menu-item" id="exportJson">Экспорт заявок (JSON)</button>
+            <button type="button" class="menu-item" id="importJson">Импорт заявок (JSON)</button>
+            <input type="file" id="importFile" accept=".json" class="hidden">
+            <button type="button" class="menu-item menu-item--danger" id="resetData">Сбросить данные</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- User bottom nav -->
+    <nav class="bottom-nav" id="navUser">
+      <button type="button" class="nav-item nav-item--active" data-nav="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        Главная
+      </button>
+      <button type="button" class="nav-item nav-item--fab" data-nav="create">
+        <span class="nav-fab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </span>
+        Создать
+      </button>
+      <button type="button" class="nav-item" data-nav="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        Профиль
+      </button>
+    </nav>
+
+    <!-- IT bottom nav -->
+    <nav class="bottom-nav bottom-nav--it hidden" id="navIt">
+      <button type="button" class="nav-item" data-nav="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        Главная
+      </button>
+      <button type="button" class="nav-item nav-item--active" data-nav="panel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/>
+          <line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/>
+          <line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+        </svg>
+        Заявки
+      </button>
+      <button type="button" class="nav-item" data-nav="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        Профиль
+      </button>
+    </nav>
+  </div>
+
+  <!-- Reply modal -->
+  <div class="modal-overlay" id="replyModal">
+    <div class="modal">
+      <h3 class="modal__title">Ответить на заявку</h3>
+      <textarea class="form-textarea" id="replyText" placeholder="Введите ответ пользователю..."></textarea>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--outline" id="replyCancel">Отмена</button>
+        <button type="button" class="btn btn--primary" id="replySubmit">Отправить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

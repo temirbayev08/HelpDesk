@@ -1,0 +1,74 @@
+{
+  "tickets": [
+    {
+      "id": "1024",
+      "title": "Не работает проектор в актовом зале",
+      "description": "Проектор не включается, индикатор мигает красным.",
+      "category": "equipment",
+      "priority": "high",
+      "status": "new",
+      "userName": "Петров А.В.",
+      "room": "Актовый зал",
+      "createdAt": "2026-05-15T08:30:00.000Z"
+    },
+    {
+      "id": "1023",
+      "title": "Закончилась бумага в принтере",
+      "description": "Принтер в кабинете 205 не печатает — нет бумаги.",
+      "category": "printer",
+      "priority": "low",
+      "status": "in_progress",
+      "userName": "Смирнова Е.А.",
+      "room": "Кабинет 205",
+      "assigneeResponse": "Буду через 5 минут, принесу пачку.",
+      "createdAt": "2026-05-15T07:15:00.000Z"
+    },
+    {
+      "id": "1022",
+      "title": "Нет интернета в библиотеке",
+      "description": "Wi-Fi не подключается на втором этаже.",
+      "category": "network",
+      "priority": "medium",
+      "status": "new",
+      "userName": "Козлов Д.И.",
+      "room": "Библиотека",
+      "createdAt": "2026-05-14T14:20:00.000Z"
+    },
+    {
+      "id": "1021",
+      "title": "Замена картриджа каб. 302",
+      "description": "Закончился тонер в принтере HP.",
+      "category": "printer",
+      "priority": "medium",
+      "status": "in_progress",
+      "userName": "Иванов Иван Иванович",
+      "room": "302",
+      "createdAt": "2026-05-15T07:45:00.000Z"
+    },
+    {
+      "id": "1020",
+      "title": "Не включается компьютер",
+      "description": "ПК в компьютерном классе 12 не запускается.",
+      "category": "computer",
+      "priority": "high",
+      "status": "completed",
+      "userName": "Волкова М.С.",
+      "room": "Класс 12",
+      "assigneeResponse": "Заменён блок питания.",
+      "createdAt": "2026-05-13T10:00:00.000Z"
+    }
+  ],
+  "commonProblems": [
+    { "id": "wifi", "icon": "wifi", "title": "Нет интернета", "category": "network" },
+    { "id": "printer", "icon": "printer", "title": "Не печатает принтер", "category": "printer" },
+    { "id": "projector", "icon": "monitor", "title": "Проектор не включается", "category": "equipment" }
+  ],
+  "categories": [
+    { "value": "network", "label": "Сеть и интернет" },
+    { "value": "printer", "label": "Принтер и печать" },
+    { "value": "computer", "label": "Компьютер" },
+    { "value": "equipment", "label": "Оборудование" },
+    { "value": "software", "label": "Программы" },
+    { "value": "other", "label": "Другое" }
+  ]
+}
